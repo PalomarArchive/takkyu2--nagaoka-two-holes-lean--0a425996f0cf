@@ -459,7 +459,7 @@ following works provide the physical context for the two-hole problem:
   Repulsive Hubbard Model*
   ([HexagonMath 2612.05912v1](https://hexagonmath.org/2612.05912v1), Theorems
   1.1–1.3; independent Palomar entry `PALOMAR-2026-12-22-000105`): studies the
-  repulsive Hubbard and projected $t\text{--}J$ models at large finite $U$, comparing
+  repulsive Hubbard and projected *t*–*J* models at large finite $U$, comparing
   different particle numbers to establish two-hole binding ($2 G_1 - G_2 - G_0$)
   and magnetic phase coexistence in the scaling regime $R = (U/4)^{1/(d+2)}$
   with $L/R \to \infty$ (and pinned-droplet magnetism for one hole). By
