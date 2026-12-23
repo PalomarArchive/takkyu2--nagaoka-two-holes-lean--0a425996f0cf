@@ -8,7 +8,7 @@
 [Input manifest](verification/sources.sha256)
 
 This document records the local verification executed on this standalone
-repository on 2026-12-23 UTC (`03:27:03` to `03:38:07` UTC) on an arm64 macOS
+repository on 2026-12-23 UTC (`03:47:54` to `04:01:44` UTC) on an arm64 macOS
 host. A single invocation of [`scripts/verify.sh --nanoda`](../scripts/verify.sh)
 created an isolated project copy with an empty `.lake/build` directory, ran a
 clean single-threaded Lean build and full declaration audit, verified all ten
@@ -19,9 +19,9 @@ both mandatory kernels, and performed a separate advisory check with `nanoda`.
 ## Observed timings and resource usage
 
 All thirteen stages completed with exit status `0`, for a combined step runtime
-of `656.247` seconds (end-to-end wall time `11` minutes `04` seconds including
+of `820.210` seconds (end-to-end wall time `13` minutes `50` seconds including
 pre- and post-run manifest checks) and a single-process peak resident set size
-(RSS) of `3,104,980,992` bytes (`2.89 GiB`). Timings use a monotonic clock and
+(RSS) of `3,268,493,312` bytes (`3.04 GiB`). Timings use a monotonic clock and
 peak RSS records each child process's `wait4` `ru_maxrss` in bytes (a
 single-process high-water mark rather than a sum across concurrent processes or
 a Linux cgroup peak). See [times.tsv](verification/times.tsv) for exact UTC
@@ -29,19 +29,19 @@ timestamps.
 
 | Stage | Log | Elapsed (s) | Peak RSS (bytes) | Exit |
 | --- | --- | ---: | ---: | ---: |
-| Clone pinned `.lake/packages` | [dependencies.log](verification/dependencies.log) | 30.316 | 1,949,696 | 0 |
-| Clean `Challenge` build | [challenge.log](verification/challenge.log) | 13.811 | 1,443,643,392 | 0 |
-| Clean `Solution` build (51 modules) | [solution.log](verification/solution.log) | 134.545 | 1,543,880,704 | 0 |
-| Public axiom audit (`Axioms.lean`) | [axioms.log](verification/axioms.log) | 4.176 | 1,598,177,280 | 0 |
-| Independent `Restated` axiom audit | [restated.log](verification/restated.log) | 44.753 | 1,624,899,584 | 0 |
-| Module, declaration, and model audit | [interface.log](verification/interface.log) | 63.844 | 2,311,536,640 | 0 |
-| Lake Comparator (`con-ron` + Lean) | [comparator.log](verification/comparator.log) | 186.401 | 3,041,001,472 | 0 |
-| Export `Challenge.ndjson` | [export-Challenge.log](verification/export-Challenge.log) | 18.625 | 2,920,890,368 | 0 |
-| Export `Solution.ndjson` | [export-Solution.log](verification/export-Solution.log) | 12.272 | 3,104,980,992 | 0 |
-| Lake Comparator export replay | [comparator-replay.log](verification/comparator-replay.log) | 73.831 | 560,087,040 | 0 |
-| Direct `con-ron --jobs=2 --verified` | [con-ron.log](verification/con-ron.log) | 32.608 | 508,608,512 | 0 |
-| Direct `leanchecker --from-export` | [leanchecker.log](verification/leanchecker.log) | 32.061 | 321,568,768 | 0 |
-| Advisory `nanoda` check | [nanoda.log](verification/nanoda.log) | 9.004 | 241,483,776 | 0 |
+| Clone pinned `.lake/packages` | [dependencies.log](verification/dependencies.log) | 29.881 | 1,523,712 | 0 |
+| Clean `Challenge` build | [challenge.log](verification/challenge.log) | 13.682 | 1,458,208,768 | 0 |
+| Clean `Solution` build (51 modules) | [solution.log](verification/solution.log) | 262.849 | 1,516,732,416 | 0 |
+| Public axiom audit (`Axioms.lean`) | [axioms.log](verification/axioms.log) | 4.941 | 1,599,520,768 | 0 |
+| Independent `Restated` axiom audit | [restated.log](verification/restated.log) | 44.950 | 1,625,751,552 | 0 |
+| Module, declaration, and model audit | [interface.log](verification/interface.log) | 70.540 | 2,387,165,184 | 0 |
+| Lake Comparator (`con-ron` + Lean) | [comparator.log](verification/comparator.log) | 275.384 | 2,013,265,920 | 0 |
+| Export `Challenge.ndjson` | [export-Challenge.log](verification/export-Challenge.log) | 12.259 | 2,964,422,656 | 0 |
+| Export `Solution.ndjson` | [export-Solution.log](verification/export-Solution.log) | 10.826 | 3,268,493,312 | 0 |
+| Lake Comparator export replay | [comparator-replay.log](verification/comparator-replay.log) | 42.028 | 629,325,824 | 0 |
+| Direct `con-ron --jobs=2 --verified` | [con-ron.log](verification/con-ron.log) | 20.606 | 624,132,096 | 0 |
+| Direct `leanchecker --from-export` | [leanchecker.log](verification/leanchecker.log) | 24.225 | 323,010,560 | 0 |
+| Advisory `nanoda` check | [nanoda.log](verification/nanoda.log) | 8.039 | 263,176,192 | 0 |
 
 The three empty (`0`-byte) logs (`dependencies.log`, `export-Challenge.log`,
 and `export-Solution.log`) reflect silent standard error output on exit status
@@ -166,7 +166,7 @@ awk -F '\t' 'NR>1 && $11 == "1" {print $1}' docs/verification/local.tsv
 | `con-ron` binary SHA-256 | `7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3` |
 | `nanoda_bin` SHA-256 (advisory) | `85daddc584afe0d8fa28e18d4c566219bc3c8ddd8b0d43b90285a8f5b35faf2c` (`0.4.17`) |
 | `Lean SHA256` (54 Lean files) | `d7ac001f979c065ede6ec0b29f3c510dbc74349f484d996f476cafb0f105a971` |
-| `Inputs SHA256` (65 verification inputs) | `ba96e8323a8847a6d26d46a5451d02ec0703b58b89307bab571682c6b97afc69` |
+| `Inputs SHA256` (65 verification inputs) | `93dfe79efd01e21d862644cc2e59da06c56f49cb3d24edf1a7a4e0465e3a5614` |
 | Lean source inventory | 54 files, all starting with `module`, longest file 264 physical lines |
 | `Challenge.lean` | 264 physical lines, 11,283 bytes; six targeted `Mathlib.*` imports |
 

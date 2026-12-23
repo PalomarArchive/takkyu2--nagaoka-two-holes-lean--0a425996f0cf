@@ -27,7 +27,8 @@ maximum total spin $S_{\max} = N_e / 2 = (L^2 - 2)/2$.
 
 With nearest-neighbor electron hopping $+1$ in both lattice directions (which
 on every even-$L$ bipartite torus is unitarily equivalent to the standard
-electron hopping $-1$ via the staggered sublattice sign $(-1)^{x_1 + x_2}$),
+electron hopping $-1$ via the staggered sublattice unitary
+$\prod_x (-1)^{(x_1 + x_2) n_x}$),
 let $E_0$ denote the lowest total energy of the projected two-hole Hamiltonian,
 let $E_S$ denote the infimum of the energy expectation over normalized physical
 states with total-spin Casimir eigenvalue $S^2 = S(S + 1)$, and let
@@ -75,11 +76,12 @@ it does not prevent a ground state from having $o(L^2)$ down spins. To rule out
 all sub-macroscopic spin deficits uniformly across every ground multiplet,
 [`Nagaoka.sharp_pauli`](Challenge.lean#L236) proves a sharp finite-volume
 exclusion lower bound: for every $\varepsilon > 0$, there exist $\delta > 0$
-and $L_0 \in \mathbb N$ such that every physical state $g$ on a torus of side
-$L \ge L_0$ with at most $m \le \delta L^2$ down spins satisfies
+and $L_0 \in \mathbb N$ such that every physical state $g$ of fixed down-spin
+number $m \le \delta L^2$ (`Weight m g`) on any torus of side $L \ge L_0$
+satisfies
 
 ```math
-\langle g, (H + 8) g \rangle \ge (1 - \varepsilon) w_L \lVert g \rVert^2.
+\mathrm{kinetic}(g) = \langle g, (H + 8) g \rangle \ge (1 - \varepsilon) w_L \lVert g \rVert^2.
 ```
 
 Taking $\varepsilon = 1/256$ yields $\langle g, K g \rangle \ge (1 - 1/256) w_L
@@ -125,8 +127,8 @@ intentional `by sorry` placeholder at each of the ten target theorems.
   total spins correspond to $S \ge 0$. In Lean's real-number library, the
   infimum `sInf ∅` of the empty set equals $0$; because $E_0 < 0$ is proved for
   all $L \ge 3$, no empty sector can ever satisfy $E_S = E_0$. The typeclass
-  `[NeZero L]` provides the finite cyclic group structure on `ZMod L` and is
-  automatically available whenever $L \ge 4$.
+  `[NeZero L]` equips `ZMod L` with its finite cyclic group structure and
+  follows immediately from $L \ge 4$.
 
 ## Verified theorems
 
@@ -138,14 +140,14 @@ model definitions and never imports `Challenge.lean`.
 | Theorem | Specification | Proof | Verified content |
 | --- | --- | --- | --- |
 | `Nagaoka.zero_mode` | [Challenge](Challenge.lean#L163) | [Solution](Solution.lean#L12) | Antisymmetry restricts any normalized physical two-hole state to put at most one hole in the spatially constant mode, $\lVert p_1 g \rVert^2 + \lVert p_2 g \rVert^2 \le 1$. |
-| `Nagaoka.microscopic_model` | [Challenge](Challenge.lean#L168) | [Solution](Solution.lean#L17) | For $L \ge 4$, the torus has $L^2$ sites and four distinct nonzero nearest-neighbor steps; for every site ordering $\rho$, the canonical anticommutation sign gauge map is an invertible isometry intertwining `electronH ρ` with `H` and preserving every `Spin S` eigenspace. |
-| `Nagaoka.finite_spectrum` | [Challenge](Challenge.lean#L181) | [Solution](Solution.lean#L34) | For $L \ge 4$, `H` preserves `Physical`, is symmetric under `pair`, and satisfies the Dirichlet identity $\mathrm{kinetic}(g) = \mathrm{energy}(g) + 8 \mathrm{mass}(g) \in [0, 16 \mathrm{mass}(g)]$; the ground energy $E_0$, the saturated sector, at least one nonnegative ground spin sector, and every nonempty spin-sector minimum $E_S$ are attained by eigenstates. |
-| `Nagaoka.highest_weight` | [Challenge](Challenge.lean#L193) | [Solution](Solution.lean#L48) | Any nonzero energy eigenstate $g$ yields, via projection onto a magnetization sector and iterated raising $S^+$, a nonzero highest-weight eigenstate of the same energy with fixed down-spin count $m$, total spin $S_{\max} - m \ge 0$, and $S = S_{\max} - m$ whenever `Spin S g` holds with $S \ge 0$. |
-| `Nagaoka.spiral_correction` | [Challenge](Challenge.lean#L203) | [Solution](Solution.lean#L58) | For $L \ge 4$, the spiral trial state $\Psi$ has exact norm squared $2^{L^2 - 2} \cdot 2L^4$ and energy expectation $E_F \lVert \Psi \rVert^2$; its residual $R = (H - E_F)\Psi$ is fiberwise orthogonal to the spin texture and to $\Psi$, satisfies $w_L \lVert \Psi \rVert^2 \le 8 \lVert R \rVert^2$, and yields $\Phi = \Psi - \frac{1}{16} R$ with $\mathrm{kinetic}(\Phi) \le (1 - 1/128) w_L \lVert \Phi \rVert^2$. |
+| `Nagaoka.microscopic_model` | [Challenge](Challenge.lean#L168) | [Solution](Solution.lean#L17) | For $L \ge 4$, the torus has $L^2$ sites and four distinct nonzero nearest-neighbor steps; for every site ordering $\rho$, the canonical anticommutation sign gauge map is an invertible isometry ($\mathrm{mass}(\mathrm{ordered}_\rho F) = \mathrm{mass}(F)/2$) intertwining `electronH ρ` with `H` and preserving every `Spin S` eigenspace. |
+| `Nagaoka.finite_spectrum` | [Challenge](Challenge.lean#L181) | [Solution](Solution.lean#L34) | For $L \ge 4$, `H` preserves `Physical`, is symmetric under `pair`, and satisfies the Dirichlet identity $\mathrm{kinetic}(g) = \mathrm{energy}(g) + 8 \mathrm{mass}(g) \in [0, 16 \mathrm{mass}(g)]$; the ground energy $E_0$ is attained by a normalized eigenstate, the saturated sector and at least one nonnegative ground spin sector are nonempty, and every nonempty spin-sector minimum $E_S$ is attained by an eigenstate. |
+| `Nagaoka.highest_weight` | [Challenge](Challenge.lean#L193) | [Solution](Solution.lean#L48) | Any nonzero physical energy eigenstate $g$ yields, via projection onto a magnetization sector and iterated raising $S^+$, a nonzero highest-weight eigenstate of the same energy with fixed down-spin count $m$, total spin $S_{\max} - m \ge 0$, and $S = S_{\max} - m$ whenever `Spin S g` holds with $S \ge 0$. |
+| `Nagaoka.spiral_correction` | [Challenge](Challenge.lean#L203) | [Solution](Solution.lean#L58) | For $L \ge 4$, the spiral trial state $\Psi$ has exact norm squared $2^{L^2 - 2} \cdot 2L^4$ and energy expectation $E_F \lVert \Psi \rVert^2$; its residual $R = (H - E_F)\Psi$ is fiberwise orthogonal to the spin texture and to $\Psi$, satisfies $w_L \lVert \Psi \rVert^2 \le 8 \lVert R \rVert^2$, and yields $\Phi = \Psi - \frac{1}{16} R$ with $\lVert \Phi \rVert^2 = \lVert \Psi \rVert^2 + \lVert R \rVert^2 / 256 > 0$ and $\mathrm{kinetic}(\Phi) \le (1 - 1/128) w_L \lVert \Phi \rVert^2$. |
 | `Nagaoka.energy_window` | [Challenge](Challenge.lean#L220) | [Solution](Solution.lean#L80) | For every $L \ge 4$, $E_F + 8 = 4\sin^2(\pi/L)$, $0 \le E_0 + 8 \le (1 - 1/128)(E_F + 8)$, and $1/8 \le (E_F - E_0)L^2 \le 64$. |
-| `Nagaoka.electron_spectrum` | [Challenge](Challenge.lean#L227) | [Solution](Solution.lean#L91) | For every $L \ge 4$ and site ordering $\rho$, `electronH ρ` has a normalized ground eigenstate of energy $E_0$, and both the full and spin-restricted Rayleigh expectation sets coincide exactly with those of `H`. |
-| `Nagaoka.sharp_pauli` | [Challenge](Challenge.lean#L236) | [Solution](Solution.lean#L101) | For every $\varepsilon > 0$, there exist $\delta > 0$ and $L_0 \in \mathbb N$ such that every physical state with $m \le \delta L^2$ down spins on any torus of side $L \ge L_0$ satisfies $(1 - \varepsilon) \cdot 4\sin^2(\pi/L) \mathrm{mass}(g) \le \mathrm{kinetic}(g)$. |
-| `Nagaoka.all_ground_spins` | [Challenge](Challenge.lean#L244) | [Solution](Solution.lean#L109) | For every integer $L \ge 10^{50}$, every ground spin sector ($E_S = E_0$) and every nonzero ground eigenstate of definite spin (in either ordered-hole or electron representation) satisfies $S_{\max} - S \ge 10^{-120} L^2$, and every nonzero ground eigenstate of fixed down-spin count satisfies $m > 10^{-120} L^2$. |
+| `Nagaoka.electron_spectrum` | [Challenge](Challenge.lean#L227) | [Solution](Solution.lean#L91) | For every $L \ge 4$ and site ordering $\rho$, `electronH ρ` has a normalized ground eigenstate ($\mathrm{mass}(F) = 2$) of energy $E_0$, and both the full and spin-restricted Rayleigh expectation sets coincide exactly with those of `H`. |
+| `Nagaoka.sharp_pauli` | [Challenge](Challenge.lean#L236) | [Solution](Solution.lean#L101) | For every $\varepsilon > 0$, there exist $\delta > 0$ and $L_0 \in \mathbb N$ such that every physical state of fixed down-spin number $m \le \delta L^2$ (`Weight m g`) on any torus of side $L \ge L_0$ satisfies $(1 - \varepsilon) \cdot 4\sin^2(\pi/L) \mathrm{mass}(g) \le \mathrm{kinetic}(g)$. |
+| `Nagaoka.all_ground_spins` | [Challenge](Challenge.lean#L244) | [Solution](Solution.lean#L109) | For every integer $L \ge 10^{50}$, every ground spin sector ($E_S = E_0$) and every nonzero ground eigenstate of definite spin (in either ordered-hole or electron representation) satisfies $S_{\max} - S \ge 10^{-120} L^2$, and every nonzero ordered-hole ground eigenstate of fixed down-spin count satisfies $m > 10^{-120} L^2$. |
 | `Nagaoka.macroscopic_spin_drop` | [Challenge](Challenge.lean#L256) | [Solution](Solution.lean#L123) | Existence of universal constants $c, c_1, c_2 > 0$ and $L_0 \ge 4$ such that for all even $L \ge L_0$, $c_1 / L^2 \le E_F - E_0 \le c_2 / L^2$, a nonnegative ground spin sector exists, and every minimizing spin sector satisfies $S_{\max} - S \ge c L^2$. |
 
 See [docs/Proof.md](docs/Proof.md) for a self-contained mathematical guide

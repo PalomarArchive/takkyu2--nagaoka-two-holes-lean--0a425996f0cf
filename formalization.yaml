@@ -2,7 +2,7 @@
   "version": "v0.4",
   "project": {
     "name": "Macroscopic Spin Reduction from Two Holes in the Infinite-U Hubbard Model on the Square Torus",
-    "description": "We prove that removing exactly two electrons from the half-filled, single-orbital, infinite-U Hubbard model on a periodic L by L square torus produces a macroscopic reduction in total spin in every ground multiplet, even though the total energy advantage over full spin polarization vanishes as O(L⁻²). Working directly on the no-double-occupancy subspace of the N_e = L² − 2 electron Hilbert space with zero magnetic flux and nearest-neighbor electron hopping +1 (unitarily equivalent on even-L bipartite tori to standard hopping −1), let E₀ denote the overall ground-state energy, E_S the minimum energy in the total-spin sector S² = S(S + 1), and E_F = E_{S_max} the fully polarized minimum at S_max = (L² − 2)/2. For every L ≥ 4, we determine the exact saturated energy E_F = −8 + 4 sin²(π/L) and prove the two-sided total-energy bound 1/(8L²) ≤ E_F − E₀ ≤ 64/L², together with a strict gain E₀ + 8 ≤ (1 − 1/128)(E_F + 8) obtained via a spiral trial state and an orthogonal single-step descent bounded through a single-spin-toggle residual identity. Complementing this variational upper bound, we establish a uniform sharp Pauli lower bound: for every ε > 0 there exist δ > 0 and L₀ ∈ ℕ such that every normalized physical state with at most δ L² down spins on any torus of side L ≥ L₀ satisfies ⟨H + 8⟩ ≥ (1 − ε) · 4 sin²(π/L). Combining this exclusion estimate with a highest-weight Casimir reduction proves that there exist universal constants c, c₁, c₂ > 0 and L₀ ≥ 4 (witnessed conservatively by c = 10⁻¹²⁰, c₁ = 1/8, c₂ = 64, and L₀ = 10⁵⁰) such that for every even L ≥ L₀ (and in fact every integer L ≥ 10⁵⁰ for the hopping-+1 Hamiltonian directly), the ground-state energy is attained in at least one nonempty spin sector and every minimizing spin sector satisfies S_max − S ≥ c L², uniformly across all accidental ground-state degeneracies. The formalization also verifies the site-ordered canonical anticommutation sign equivalence between electron and ordered-hole representations, existence of finite-box ground eigenstates in both representations, and explicit bounds for every ground vector of definite spin or magnetization. All ten target theorems are proved from first principles in Lean 4.36.0 and independently verified by both Lean's default kernel and con-ron.",
+    "description": "We prove that removing exactly two electrons from the half-filled, single-orbital, infinite-U Hubbard model on a periodic L by L square torus produces a macroscopic reduction in total spin in every ground multiplet, even though the total energy advantage over full spin polarization vanishes as O(L⁻²). Working directly on the no-double-occupancy subspace of the N_e = L² − 2 electron Hilbert space with zero magnetic flux and nearest-neighbor electron hopping +1 (unitarily equivalent on even-L bipartite tori to standard hopping −1), let E₀ denote the overall ground-state energy, E_S the minimum energy in the total-spin sector S² = S(S + 1), and E_F = E_{S_max} the fully polarized minimum at S_max = (L² − 2)/2. For every L ≥ 4, we determine the exact saturated energy E_F = −8 + 4 sin²(π/L) and prove the two-sided total-energy bound 1/(8L²) ≤ E_F − E₀ ≤ 64/L², together with a strict gain E₀ + 8 ≤ (1 − 1/128)(E_F + 8) obtained via a spiral trial state and an orthogonal single-step descent bounded through a single-spin-toggle residual identity. Complementing this variational upper bound, we establish a uniform sharp Pauli lower bound: for every ε > 0 there exist δ > 0 and L₀ ∈ ℕ such that every normalized physical state of fixed down-spin number m ≤ δ L² on any torus of side L ≥ L₀ satisfies ⟨H + 8⟩ ≥ (1 − ε) · 4 sin²(π/L). Combining this exclusion estimate with a highest-weight Casimir reduction proves that there exist universal constants c, c₁, c₂ > 0 and L₀ ≥ 4 (witnessed conservatively by c = 10⁻¹²⁰, c₁ = 1/8, c₂ = 64, and L₀ = 10⁵⁰) such that for every even L ≥ L₀ (and in fact every integer L ≥ 10⁵⁰ for the hopping-+1 Hamiltonian directly), the ground-state energy is attained in at least one nonempty spin sector and every minimizing spin sector satisfies S_max − S ≥ c L², uniformly across all accidental ground-state degeneracies. The formalization also verifies the site-ordered canonical anticommutation sign equivalence between electron and ordered-hole representations, existence of finite-box ground eigenstates in both representations, and explicit bounds for every ground vector of definite spin (in either representation) or fixed down-spin count (in the ordered-hole representation). All ten target theorems are proved from first principles in Lean 4.36.0 and independently verified by both Lean's default kernel and con-ron.",
     "authors": [
       {
         "name": "Kou Misaki",
@@ -52,7 +52,7 @@
       "type": "paper",
       "relationship": "background",
       "id": "https://doi.org/10.1103/PhysRevB.40.2719",
-      "location": "Physical Review B 40, 2719(R) (1989)",
+      "location": "Physical Review B 40, 2719–2722 (1989)",
       "note": "Background reference reporting instability of the fully polarized Nagaoka state with two or more holes (consulted via publisher abstract). No theorem or bound from this paper is assumed."
     },
     {
@@ -66,7 +66,7 @@
       "type": "paper",
       "relationship": "background",
       "id": "https://doi.org/10.1103/PhysRevB.40.7406",
-      "location": "Physical Review B 40, 7406(R) (1989)",
+      "location": "Physical Review B 40, 7406–7409 (1989)",
       "note": "Background reference studying two holes with a spin flip, asymptotic degeneracy, and small-lattice spectra (consulted via publisher abstract). No theorem or numerical result from this paper is assumed."
     },
     {
@@ -88,7 +88,7 @@
       "type": "paper",
       "relationship": "background",
       "id": "https://hexagonmath.org/2612.05912v1",
-      "location": "Hexagon 2612.05912v1 (2026), Theorems 1.1–1.3",
+      "location": "HexagonMath 2612.05912v1 (2026), Theorems 1.1–1.3",
       "note": "Background reference establishing two-hole binding across particle numbers and magnetic phase coexistence at large finite repulsion U. The present formalization enforces U = ∞ in every finite box and compares total-spin sectors at fixed particle number; no theorem from this paper is assumed."
     }
   ],

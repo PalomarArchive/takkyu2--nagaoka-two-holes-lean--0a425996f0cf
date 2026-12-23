@@ -278,14 +278,19 @@ B(A) = \lbrace i : H_A(i) > 0 \rbrace.
 
 Then $H_A$ is $1$-Lipschitz, $1 \le R_i \le 1 + 16|A|$, $8 N(i, R_i) \le R_i$,
 $R_i / 3 \le R_j \le 3 R_i$ whenever $d(i, j) \le 2 R_i$
+([`rad_close`](../Nagaoka/Radius.lean#L87)), while $R_i > 1$ and
+$d(i, j) \le 2 R_i$ imply $j \in B(A)$
 ([`bad_near`](../Nagaoka/Radius.lean#L104)), and a greedy Vitali covering bound
 gives $|B(A)| \le 4096 |A|$ ([`bad_card`](../Nagaoka/Radius.lean#L147)). Along
 a restoring path of length $n \le 16 R_i$, the slide $P_\ell$ shifts each down
 spin by at most one step and the auxiliary permutation edits at most one
 main-row site, so the reindexed arrival radius $R'$ satisfies
 $R_i / 32 \le R' \le 32 R_i$ ([`rad_travel`](../Nagaoka/Travel.lean#L72)).
-Choosing $W = R_i^{-3} \mathbf 1_{n \le 16 R_i}$ and
-$W' = 10^5 (R')^{-3} \mathbf 1_{n \le 512 R'}$ and summing over $0 \le n < L$
+Choosing $W(i, D) = R_i^{-3} \mathbf 1_{i, i + n \notin A} \mathbf 1_{n \le 16 R_i}$
+([`jumpWeight`](../Nagaoka/Travel.lean#L97)) and
+$W'(i', D') = 10^5 (R')^{-3} \mathbf 1_{n \le 512 R'}$
+([`stageWeight`](../Nagaoka/Travel.lean#L101),
+[`jump_cover`](../Nagaoka/Travel.lean#L105)), and summing over $0 \le n < L$
 **at the fixed arrival configuration** $(i', D')$ produces a uniform constant
 $\sum_{n \le 512 R'} 100(n + 1)^2 \cdot 10^5 / (R')^3 \le 10^{16}$ with no
 $\log L$ factor ([`jump_sum`](../Nagaoka/Scale.lean#L77)):
@@ -319,8 +324,9 @@ gradient by $\sum_{D : \mathrm{Fits}(A)} \lVert \nabla v \rVert^2 \le 10^{27} \m
 ([`Strip.interp_sum`](../Nagaoka/Pairs.lean#L91)).
 
 To keep the coefficient $1$ on the good edges without losing a large factor on
-the exceptional edges $B(A)$, set $h = \mathbf 1_{B(A)} \nabla v$ and subtract
-its periodic zero-mean primitive
+the exceptional edges $B(A)$, set $h = \mathbf 1_{B(A)} \nabla v$ and,
+identifying $x \in \mathbb Z / L\mathbb Z$ with its canonical representative in
+$\lbrace 0, \ldots, L - 1 \rbrace$, subtract its periodic zero-mean primitive
 $q(x) = \sum_{0 \le i < x} (h(i) - \overline h)$. Then
 $\nabla(v - q) = d_0 - \overline{d_0}$ where $d_0 = \nabla v - h$ is supported
 entirely outside $B(A)$, and Cauchy–Schwarz gives
@@ -406,7 +412,9 @@ $\mathrm{kinetic}(g) \ge (1 - 1/256) w_L \lVert g \rVert^2$
 ([`explicit_pauli`](../Nagaoka/Drop.lean#L14)). Combining this lower bound with
 $E_0 + 8 \le (1 - 1/128) w_L$ rules out every nonzero ground eigenstate with
 $m \le 10^{-120} L^2$ ([`ground_weight`](../Nagaoka/Drop.lean#L24)), and
-applying the highest-weight reduction establishes $S_{\max} - S \ge 10^{-120} L^2$
+applying the highest-weight reduction for $S \ge 0$ (while negative real
+arguments satisfy $S_{\max} - S > L^2 / 4$ directly) establishes
+$S_{\max} - S \ge 10^{-120} L^2$
 for every ground spin sector and every ground eigenstate of definite spin in
 either representation ([`ground_spin`](../Nagaoka/Drop.lean#L34),
 [`sector_drop`](../Nagaoka/Drop.lean#L46),
@@ -423,13 +431,13 @@ following works provide the physical context for the two-hole problem:
   ([DOI](https://doi.org/10.1103/PhysRev.147.392)): establishes saturated
   ferromagnetism for a single hole in the infinite-$U$ Hubbard model.
 * **B. Douçot and X. G. Wen (1989)**, *Instability of the Nagaoka state with
-  more than one hole*, Phys. Rev. B **40**, 2719(R)
+  more than one hole*, Phys. Rev. B **40**, 2719–2722
   ([DOI](https://doi.org/10.1103/PhysRevB.40.2719), consulted via the publisher
   abstract): reports that the fully polarized Nagaoka state is unstable when
   two or more holes are present.
 * **Y. Fang, A. E. Ruckenstein, E. Dagotto, and S. Schmitt-Rink (1989)**,
   *Holes in the infinite-$U$ Hubbard model: Instability of the Nagaoka state*,
-  Phys. Rev. B **40**, 7406(R)
+  Phys. Rev. B **40**, 7406–7409
   ([DOI](https://doi.org/10.1103/PhysRevB.40.7406), consulted via the publisher
   abstract): studies two holes with a single spin flip, asymptotic energy
   degeneracy with saturation, and small-lattice spectra.
@@ -444,7 +452,7 @@ following works provide the physical context for the two-hole problem:
   multiplets.
 * **D. Goel (2026)**, *Two Holes Bind and Magnetic Phases Coexist in the
   Repulsive Hubbard Model*
-  ([Hexagon 2612.05912v1](https://hexagonmath.org/2612.05912v1), Theorems
+  ([HexagonMath 2612.05912v1](https://hexagonmath.org/2612.05912v1), Theorems
   1.1–1.3; independent Palomar entry `PALOMAR-2026-12-22-000105`): studies the
   repulsive Hubbard and projected $t$–$J$ models at large finite $U$, comparing
   different particle numbers to establish two-hole binding ($2 G_1 - G_2 - G_0$)

@@ -1,7 +1,7 @@
 con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
-con-ron: parse done: 29512 fold records — 29504 declarations after the 8 built-in prelude records (7 stream copies of prelude records dropped) t=0.614s (parse 0.614s)
-con-ron: install 0/29512 basis t=0.614s
-con-ron: install done: 29512/29512 declarations installed, 28742 checks pending t=14.180s (install 13.566s)
-con-ron: check done: 28742/28742 t=32.345s (check 18.165s)
-con-ron: done: parse 0.614s, install 13.566s, check 18.165s, 2 workers t=32.345s
+con-ron: parse done: 29512 fold records — 29504 declarations after the 8 built-in prelude records (7 stream copies of prelude records dropped) t=0.449s (parse 0.449s)
+con-ron: install 0/29512 basis t=0.449s
+con-ron: install done: 29512/29512 declarations installed, 28742 checks pending t=8.086s (install 7.637s)
+con-ron: check done: 28742/28742 t=20.450s (check 12.364s)
+con-ron: done: parse 0.449s, install 7.637s, check 12.364s, 2 workers t=20.451s
 con-ron: accepted 29481 declarations (--verified)
