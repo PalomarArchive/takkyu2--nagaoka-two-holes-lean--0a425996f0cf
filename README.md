@@ -18,15 +18,15 @@ Lean's default kernel and `con-ron`.
 
 ## Model and main theorem
 
-Consider spin-$1/2$ electrons on the periodic two-dimensional square torus
+Consider spin-1/2 electrons on the periodic two-dimensional square torus
 $X = (\mathbb Z / L\mathbb Z)^2$ with $V = L^2$ sites, one orbital per site,
 zero magnetic flux, and $N_e = L^2 - 2$ electrons (exactly two holes). Double
 occupancy is strictly excluded ($U = \infty$) in every finite box, leaving a
-singly occupied spin-$1/2$ electron at each of the $V - 2$ occupied sites and
+singly occupied spin-1/2 electron at each of the $V - 2$ occupied sites and
 maximum total spin $S_{\max} = N_e / 2 = (L^2 - 2)/2$.
 
 With nearest-neighbor electron hopping $+1$ in both lattice directions (which
-on every even-$L$ bipartite torus is unitarily equivalent to the standard
+on every even $L$ bipartite torus is unitarily equivalent to the standard
 electron hopping $-1$ via the staggered sublattice unitary
 $\prod_x (-1)^{(x_1 + x_2) n_x}$),
 let $E_0$ denote the lowest total energy of the projected two-hole Hamiltonian,
@@ -50,7 +50,7 @@ a threshold $L_0 \ge 4$ such that for every even $L \ge L_0$,
 The formalization witnesses these constants explicitly with
 $c = 10^{-120}$, $c_1 = 1/8$, $c_2 = 64$, and $L_0 = 10^{50}$. These constants
 are deliberately conservative existence witnesses rather than optimal numerical
-bounds. In fact, for the hopping-$+1$ Hamiltonian directly, the two-sided
+bounds. In fact, for the hopping $+1$ Hamiltonian directly, the two-sided
 energy window [`Nagaoka.energy_window`](Challenge.lean#L220) already holds for
 every integer $L \ge 4$, and the explicit spin-deficit bounds in
 [`Nagaoka.all_ground_spins`](Challenge.lean#L244) hold for every integer
@@ -84,8 +84,9 @@ satisfies
 \mathrm{kinetic}(g) = \langle g, (H + 8) g \rangle \ge (1 - \varepsilon) w_L \lVert g \rVert^2.
 ```
 
-Taking $\varepsilon = 1/256$ yields $\langle g, K g \rangle \ge (1 - 1/256) w_L
-\lVert g \rVert^2$ whenever $L \ge 10^{50}$ and $m \le 10^{-120} L^2$. For any
+Taking $\varepsilon = 1/256$ yields
+$\langle g, K g \rangle \ge (1 - 1/256) w_L \lVert g \rVert^2$
+whenever $L \ge 10^{50}$ and $m \le 10^{-120} L^2$. For any
 ground multiplet of total spin $S \ge 0$, the highest-weight reduction
 [`Nagaoka.highest_weight`](Challenge.lean#L193) constructs a nonzero ground
 eigenstate with exactly $m = S_{\max} - S$ down spins, which would violate one

@@ -40,8 +40,8 @@ two-hole electron Hamiltonian to the ordered-hole representation. Choose any
 bijection $\rho : X \to \lbrace 0, \ldots, V - 1 \rbrace$ fixing a total ordering of the
 lattice sites, and place the $N_e = V - 2$ electron creation operators in
 increasing $\rho$-order. A Fock basis state is uniquely determined by the
-unordered pair of empty sites $\lbrace x, y \rbrace$ and the subset $D \subseteq X \setminus
-\lbrace x, y \rbrace$ of sites holding down-spin electrons (the predicate `Legal x y D`);
+unordered pair of empty sites $\lbrace x, y \rbrace$ and the subset
+$D \subseteq X \setminus \lbrace x, y \rbrace$ of sites holding down-spin electrons (the predicate `Legal x y D`);
 all remaining occupied sites hold up-spin electrons.
 
 In the electron representation `Electron`, amplitudes $F(x, y, D)$ are symmetric
@@ -62,15 +62,20 @@ Defining the site-ordering phase and ordered-hole transform by
 ```
 
 lemma [`fermion_phase`](../Nagaoka/Fermion.lean#L97) proves the exact identity
-$\eta_\rho(x, y) \mathrm{carSign}_\rho(x, y, z) = -\eta_\rho(z, y)$ for all
-pairwise distinct $x, y, z \in X$, including hops wrapping across periodic
-torus boundaries. Together with [`ordered_mass`](../Nagaoka/Fermion.lean#L51)
-and [`gauge_intertwines`](../Nagaoka/Fermion.lean#L139), this yields an
-invertible isometry from `Electron` onto `Physical` (antisymmetric in $(x, y)$)
-that intertwines `electronH ρ` with `H` and commutes with spin flips (which
-never cross sites in the site-ordered basis). When $L \ge 4$,
+
+```math
+\eta_\rho(x, y) \mathrm{carSign}_\rho(x, y, z) = -\eta_\rho(z, y)
+```
+
+for all pairwise distinct $x, y, z \in X$, including hops wrapping across
+periodic torus boundaries. Together with
+[`ordered_mass`](../Nagaoka/Fermion.lean#L51) and
+[`gauge_intertwines`](../Nagaoka/Fermion.lean#L139), this yields an invertible
+isometry from `Electron` onto `Physical`, antisymmetric in $(x, y)$, that
+intertwines `electronH ρ` with `H` and commutes with spin flips (which never
+cross sites in the site-ordered basis). When $L \ge 4$,
 [`four_distinct`](../Nagaoka/Bridge.lean#L51) verifies that the four nearest
-neighbors $\lbrace \pm e_1, \pm e_2 \rbrace$ are distinct and nonzero. On even-$L$ tori,
+neighbors $\lbrace \pm e_1, \pm e_2 \rbrace$ are distinct and nonzero. On even $L$ tori,
 the bipartite sublattice sign $(-1)^{x_1 + x_2}$ makes bare electron hopping
 $+1$ unitarily equivalent to standard electron hopping $-1$.
 
@@ -129,8 +134,8 @@ $S = S_{\max} - m$ ([`top_representative`](../Nagaoka/Highest.lean#L63),
 ## 3. Zero-mode exclusion and the exact saturated ground energy
 
 For any physical state $g$, projecting successively onto the constant mode in
-each hole coordinate and using $p_1 p_2 g = 0$ (from antisymmetry $g(y, x, D) =
--g(x, y, D)$) gives
+each hole coordinate and using $p_1 p_2 g = 0$, which follows from antisymmetry
+$g(y, x, D) = -g(x, y, D)$, gives
 [`zero_mode_bound`](../Nagaoka/Zero.lean#L61):
 $\lVert p_1 g \rVert^2 + \lVert p_2 g \rVert^2 \le \lVert g \rVert^2$.
 Decomposing each hole coordinate along rows and columns via orthogonal
@@ -245,7 +250,7 @@ $\sum_{\mathrm{rows}} \mathcal B \le 40 E$
 For $0 \le n < L$ with both endpoints $i, i + n \notin A$ (spin-up, including
 the dummy up spin at the hole), let $P_k$ and $Q_k$ denote the $k$-step
 adjacent-swap permutations along $u$ and $v$ starting at $i$, and set
-$U_k = Q_k Q_n^{-1} T_*$ where $T_*$ is the vertical swap at column $i + n$.
+$U_k = Q_k Q_n^{-1} T_{\ast}$ where $T_{\ast}$ is the vertical swap at column $i + n$.
 Telescoping along
 $F(u_i, D) = A_0 \to A_n \to C_n \to C_0 = B_0 \to B_n \to F(u_{i + n}, D)$
 (where $A_k$ sits at $u_{i+k}$ with spins $P_k D$, $B_k$ at $v_{i+k}$ with
@@ -363,9 +368,9 @@ configuration counting alone, [`portion_bound`](../Nagaoka/Column.lean#L88)
 proves a general transport-averaging lemma: moving a hole $n$ steps along a
 line via actual spin transport $W_n$ is a bijection with
 $\sum_z |F(W_n z) - F(z)|^2 \le n^2 E_{\mathrm{line}}$; for any departure
-weight $0 \le p \le B_*$ dominated by arrival weights $v_n$ with
+weight $0 \le p \le B_{\ast}$ dominated by arrival weights $v_n$ with
 $\sum_{0 \le n < r} v_n \le q$, one has
-$r P(p) \le 2(B_* r^3 E_{\mathrm{line}} + P(q))$.
+$r P(p) \le 2(B_{\ast} r^3 E_{\mathrm{line}} + P(q))$.
 
 1. **Horizontal stage.** Starting at $i \in B_r(A)$, $n$ rightward hole steps
    slide each down spin by at most one site, so $A \subseteq A' \cup (A' + 1)$
@@ -374,7 +379,7 @@ $r P(p) \le 2(B_* r^3 E_{\mathrm{line}} + P(q))$.
    contributing offsets by $q = 8192 \min(r, |A'|)$
    ([`marked_offsets`](../Nagaoka/Average.lean#L48)).
 2. **Vertical stage.** Applying the same averaging vertically along columns
-   with departure weight $\min(r, |A_j|)$ and $B_* = r$, vertical steps leave
+   with departure weight $\min(r, |A_j|)$ and $B_{\ast} = r$, vertical steps leave
    every existing down spin on the departure row intact
    ([`walk_row`](../Nagaoka/Column.lean#L48)), and distinct lagged rows sum to
    at most the total down-spin count $m$
@@ -426,17 +431,17 @@ either representation ([`ground_spin`](../Nagaoka/Drop.lean#L34),
 No theorem or bound from any external paper is assumed in the Lean proofs. The
 following works provide the physical context for the two-hole problem:
 
-* **Y. Nagaoka (1966)**, *Ferromagnetism in a Narrow, Almost Half-Filled $s$
+* **Y. Nagaoka (1966)**, *Ferromagnetism in a Narrow, Almost Half-Filled s
   Band*, Phys. Rev. **147**, 392–405
   ([DOI](https://doi.org/10.1103/PhysRev.147.392)): establishes saturated
-  ferromagnetism for a single hole in the infinite-$U$ Hubbard model.
+  ferromagnetism for a single hole in the infinite-U Hubbard model.
 * **B. Douçot and X. G. Wen (1989)**, *Instability of the Nagaoka state with
   more than one hole*, Phys. Rev. B **40**, 2719–2722
   ([DOI](https://doi.org/10.1103/PhysRevB.40.2719), consulted via the publisher
   abstract): reports that the fully polarized Nagaoka state is unstable when
   two or more holes are present.
 * **Y. Fang, A. E. Ruckenstein, E. Dagotto, and S. Schmitt-Rink (1989)**,
-  *Holes in the infinite-$U$ Hubbard model: Instability of the Nagaoka state*,
+  *Holes in the infinite-U Hubbard model: Instability of the Nagaoka state*,
   Phys. Rev. B **40**, 7406–7409
   ([DOI](https://doi.org/10.1103/PhysRevB.40.7406), consulted via the publisher
   abstract): studies two holes with a single spin flip, asymptotic energy
@@ -454,7 +459,7 @@ following works provide the physical context for the two-hole problem:
   Repulsive Hubbard Model*
   ([HexagonMath 2612.05912v1](https://hexagonmath.org/2612.05912v1), Theorems
   1.1–1.3; independent Palomar entry `PALOMAR-2026-12-22-000105`): studies the
-  repulsive Hubbard and projected $t$–$J$ models at large finite $U$, comparing
+  repulsive Hubbard and projected $t\text{--}J$ models at large finite $U$, comparing
   different particle numbers to establish two-hole binding ($2 G_1 - G_2 - G_0$)
   and magnetic phase coexistence in the scaling regime $R = (U/4)^{1/(d+2)}$
   with $L/R \to \infty$ (and pinned-droplet magnetism for one hole). By
