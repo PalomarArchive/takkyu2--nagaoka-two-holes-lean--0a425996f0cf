@@ -1,0 +1,287 @@
+theorem Nagaoka.zero_mode (L : Nat) :
+  forall [inst._@.Solution.2308889964._hygCtx._hyg.5 : NeZero L]
+    (g : Nagaoka.Wave (Nagaoka.Site L)),
+  Nagaoka.Physical g → Eq (Nagaoka.mass g) (OfNat.ofNat 1) → LE.le
+    (HAdd.hAdd (Nagaoka.mass (Nagaoka.p₁ g)) (Nagaoka.mass (Nagaoka.p₂ g))) (OfNat.ofNat 1) :=
+  _
+
+theorem Nagaoka.microscopic_model (L : Nat) :
+  forall [inst._@.Solution.3703143148._hygCtx._hyg.5 : NeZero L],
+  LE.le (OfNat.ofNat 4) L → And (Eq (Fintype.card (Nagaoka.Site L)) (HPow.hPow L (OfNat.ofNat 2)))
+    (And
+      (Eq
+        (Finset.card
+          (Insert.insert Nagaoka.east
+            (Insert.insert (Neg.neg Nagaoka.east)
+              (Insert.insert Nagaoka.north (Singleton.singleton (Neg.neg Nagaoka.north))))))
+        (OfNat.ofNat 4))
+      (And
+        (Not
+          (Membership.mem
+            (Insert.insert Nagaoka.east
+              (Insert.insert (Neg.neg Nagaoka.east)
+                (Insert.insert Nagaoka.north (Singleton.singleton (Neg.neg Nagaoka.north)))))
+            (OfNat.ofNat 0)))
+        (forall (ρ : Nagaoka.OrderingOf (Nagaoka.Site L)),
+        And
+          (forall (F : Nagaoka.Wave (Nagaoka.Site L)),
+          Nagaoka.Electron F → And (Nagaoka.Physical (Nagaoka.ordered ρ F))
+            (And (Eq (Nagaoka.unordered ρ (Nagaoka.ordered ρ F)) F)
+              (And
+                (Eq (Nagaoka.mass (Nagaoka.ordered ρ F))
+                  (HDiv.hDiv (Nagaoka.mass F) (OfNat.ofNat 2)))
+                (And (Nagaoka.Electron (Nagaoka.electronH ρ F))
+                  (And
+                    (Eq (Nagaoka.ordered ρ (Nagaoka.electronH ρ F))
+                      (Nagaoka.H (Nagaoka.ordered ρ F)))
+                    (forall (S : Real),
+                    Iff (Nagaoka.Spin S (Nagaoka.ordered ρ F)) (Nagaoka.Spin S F)))))))
+          (forall (g : Nagaoka.Wave (Nagaoka.Site L)),
+          Nagaoka.Physical g → And (Nagaoka.Electron (Nagaoka.unordered ρ g))
+            (Eq (Nagaoka.ordered ρ (Nagaoka.unordered ρ g)) g))))) :=
+  _
+
+theorem Nagaoka.finite_spectrum (L : Nat) :
+  forall [inst._@.Solution.4012555347._hygCtx._hyg.5 : NeZero L],
+  LE.le (OfNat.ofNat 4) L → And
+    (forall (g : Nagaoka.Wave (Nagaoka.Site L)),
+    Nagaoka.Physical g → And (Nagaoka.Physical (Nagaoka.H g))
+      (And
+        (forall (f : Nagaoka.Wave (Nagaoka.Site L)),
+        Nagaoka.Physical f → Eq (Nagaoka.pair (Nagaoka.H g) f) (Nagaoka.pair g (Nagaoka.H f)))
+        (And
+          (Eq (Nagaoka.kinetic g)
+            (HAdd.hAdd (Nagaoka.energy g) (HMul.hMul (OfNat.ofNat 8) (Nagaoka.mass g))))
+          (And (LE.le (OfNat.ofNat 0) (Nagaoka.kinetic g))
+            (LE.le (Nagaoka.kinetic g) (HMul.hMul (OfNat.ofNat 16) (Nagaoka.mass g)))))))
+    (And
+      (Exists
+        (fun (g : Nagaoka.Wave (Nagaoka.Site L)) =>
+        And (Membership.mem (Nagaoka.units (Nagaoka.Site L)) g)
+          (Eq (Nagaoka.H g) (HSMul.hSMul (Nagaoka.E₀ L) g))))
+      (And
+        (Exists
+          (fun (S : Real) =>
+          And (LE.le (OfNat.ofNat 0) S)
+            (And (Set.Nonempty (Nagaoka.sector (Nagaoka.Site L) S))
+              (Eq (Nagaoka.ES L S) (Nagaoka.E₀ L)))))
+        (And (Set.Nonempty (Nagaoka.sector (Nagaoka.Site L) (Nagaoka.sMax L)))
+          (forall (S : Real),
+          Set.Nonempty (Nagaoka.sector (Nagaoka.Site L) S) → Exists
+            (fun (g : Nagaoka.Wave (Nagaoka.Site L)) =>
+            And (Membership.mem (Nagaoka.sector (Nagaoka.Site L) S) g)
+              (Eq (Nagaoka.H g) (HSMul.hSMul (Nagaoka.ES L S) g))))))) :=
+  _
+
+theorem Nagaoka.highest_weight (L : Nat) :
+  forall [inst._@.Solution.2421106804._hygCtx._hyg.5 : NeZero L] (g : Nagaoka.Wave (Nagaoka.Site L))
+    (E : Real),
+  Nagaoka.Physical g → Ne g (OfNat.ofNat 0) → Eq (Nagaoka.H g) (HSMul.hSMul E g) → Exists
+    (fun (i : Nat) =>
+    Exists
+      (fun (j : Nat) =>
+      Exists
+        (fun (m : Nat) =>
+        And (Eq (HAdd.hAdd j m) i)
+          (let f : Nagaoka.Wave (Nagaoka.Site L) := Nat.iterate Nagaoka.raise j (Nagaoka.block i g);
+          And (Nagaoka.Physical f)
+            (And (Ne f (OfNat.ofNat 0))
+              (And (Eq (Nagaoka.H f) (HSMul.hSMul E f))
+                (And (Nagaoka.Weight m f)
+                  (And (Eq (Nagaoka.raise f) (OfNat.ofNat 0))
+                    (And (LE.le (OfNat.ofNat 0) (HSub.hSub (Nagaoka.sMax L) (Nat.cast m)))
+                      (And (Nagaoka.Spin (HSub.hSub (Nagaoka.sMax L) (Nat.cast m)) f)
+                        (forall (S : Real),
+                        LE.le (OfNat.ofNat 0) S → Nagaoka.Spin S g → Eq S
+                          (HSub.hSub (Nagaoka.sMax L) (Nat.cast m))))))))))))) :=
+  _
+
+theorem Nagaoka.spiral_correction (L : Nat) :
+  forall [inst._@.Solution.4152022909._hygCtx._hyg.5 : NeZero L],
+  LE.le (OfNat.ofNat 4) L → (let χ : Nagaoka.Site L → Complex :=
+    fun (x : Nagaoka.Site L) => DFunLike.coe ZMod.stdAddChar (Prod.fst x);
+  let ψ : Nagaoka.Wave (Nagaoka.Site L) :=
+    fun (x y : Nagaoka.Site L) (D : Finset (Nagaoka.Site L)) =>
+    ite (Nagaoka.Legal x y D)
+      (HMul.hMul (HSub.hSub (χ x) (χ y)) (Finset.prod D (fun (t : Nagaoka.Site L) => χ t)))
+      (OfNat.ofNat 0);
+  let R : Nagaoka.Wave (Nagaoka.Site L) := HSub.hSub (Nagaoka.H ψ) (HSMul.hSMul (Nagaoka.EF L) ψ);
+  let Φ : Nagaoka.Wave (Nagaoka.Site L) :=
+    HSub.hSub ψ (HSMul.hSMul (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 16)) R);
+  let wL : Real :=
+    HMul.hMul (OfNat.ofNat 4)
+      (HPow.hPow (Real.sin (HDiv.hDiv Real.pi (Nat.cast L))) (OfNat.ofNat 2));
+  And (Nagaoka.Physical ψ)
+    (And
+      (Eq (Nagaoka.mass ψ)
+        (HMul.hMul
+          (HPow.hPow (OfNat.ofNat 2) (HSub.hSub (HPow.hPow L (OfNat.ofNat 2)) (OfNat.ofNat 2)))
+          (HMul.hMul (OfNat.ofNat 2) (HPow.hPow (Nat.cast L) (OfNat.ofNat 4)))))
+      (And (Eq (Nagaoka.energy ψ) (HMul.hMul (Nagaoka.EF L) (Nagaoka.mass ψ)))
+        (And
+          (forall (x y : Nagaoka.Site L),
+          Eq
+            (Finset.sum Finset.univ
+              (fun (D : Finset (Nagaoka.Site L)) =>
+              HMul.hMul (R x y D)
+                (DFunLike.coe (starRingEnd Complex)
+                  (Finset.prod D (fun (t : Nagaoka.Site L) => χ t))))) (OfNat.ofNat 0))
+          (And
+            (forall (x y : Nagaoka.Site L),
+            Eq
+              (Finset.sum Finset.univ
+                (fun (D : Finset (Nagaoka.Site L)) =>
+                HMul.hMul (R x y D) (DFunLike.coe (starRingEnd Complex) (ψ x y D))))
+              (OfNat.ofNat 0))
+            (And
+              (LE.le (HMul.hMul wL (Nagaoka.mass ψ)) (HMul.hMul (OfNat.ofNat 8) (Nagaoka.mass R)))
+              (And (Nagaoka.Physical Φ)
+                (And (LT.lt (OfNat.ofNat 0) (Nagaoka.mass Φ))
+                  (And
+                    (Eq (Nagaoka.mass Φ)
+                      (HAdd.hAdd (Nagaoka.mass ψ) (HDiv.hDiv (Nagaoka.mass R) (OfNat.ofNat 256))))
+                    (LE.le (Nagaoka.kinetic Φ)
+                      (HMul.hMul
+                        (HMul.hMul
+                          (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 128)))
+                          wL) (Nagaoka.mass Φ)))))))))))) :=
+  _
+
+theorem Nagaoka.energy_window (L : Nat) :
+  forall [inst._@.Solution.3453728587._hygCtx._hyg.5 : NeZero L],
+  LE.le (OfNat.ofNat 4) L → And
+    (Eq (HAdd.hAdd (Nagaoka.EF L) (OfNat.ofNat 8))
+      (HMul.hMul (OfNat.ofNat 4)
+        (HPow.hPow (Real.sin (HDiv.hDiv Real.pi (Nat.cast L))) (OfNat.ofNat 2))))
+    (And (LE.le (OfNat.ofNat 0) (HAdd.hAdd (Nagaoka.E₀ L) (OfNat.ofNat 8)))
+      (And
+        (LE.le (HAdd.hAdd (Nagaoka.E₀ L) (OfNat.ofNat 8))
+          (HMul.hMul (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 128)))
+            (HAdd.hAdd (Nagaoka.EF L) (OfNat.ofNat 8))))
+        (And
+          (LE.le (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 8))
+            (HMul.hMul (HSub.hSub (Nagaoka.EF L) (Nagaoka.E₀ L))
+              (HPow.hPow (Nat.cast L) (OfNat.ofNat 2))))
+          (LE.le
+            (HMul.hMul (HSub.hSub (Nagaoka.EF L) (Nagaoka.E₀ L))
+              (HPow.hPow (Nat.cast L) (OfNat.ofNat 2))) (OfNat.ofNat 64))))) :=
+  _
+
+theorem Nagaoka.electron_spectrum (L : Nat) :
+  forall [inst._@.Solution.1391520729._hygCtx._hyg.5 : NeZero L],
+  LE.le (OfNat.ofNat 4) L → (forall (ρ : Nagaoka.OrderingOf (Nagaoka.Site L)),
+  And
+    (Exists
+      (fun (F : Nagaoka.Wave (Nagaoka.Site L)) =>
+      And (Nagaoka.Electron F)
+        (And (Eq (Nagaoka.mass F) (OfNat.ofNat 2))
+          (Eq (Nagaoka.electronH ρ F) (HSMul.hSMul (Nagaoka.E₀ L) F)))))
+    (And
+      (Eq
+        (Set.image
+          (fun (F : Nagaoka.Wave (Nagaoka.Site L)) =>
+          HDiv.hDiv (Nagaoka.pair (Nagaoka.electronH ρ F) F) (OfNat.ofNat 2))
+          (Set.ofPred
+            (fun (F : Nagaoka.Wave (Nagaoka.Site L)) =>
+            And (Nagaoka.Electron F) (Eq (Nagaoka.mass F) (OfNat.ofNat 2)))))
+        (Set.image Nagaoka.energy (Nagaoka.units (Nagaoka.Site L))))
+      (forall (S : Real),
+      Eq
+        (Set.image
+          (fun (F : Nagaoka.Wave (Nagaoka.Site L)) =>
+          HDiv.hDiv (Nagaoka.pair (Nagaoka.electronH ρ F) F) (OfNat.ofNat 2))
+          (Set.ofPred
+            (fun (F : Nagaoka.Wave (Nagaoka.Site L)) =>
+            And (And (Nagaoka.Electron F) (Eq (Nagaoka.mass F) (OfNat.ofNat 2)))
+              (Nagaoka.Spin S F))))
+        (Set.image Nagaoka.energy (Nagaoka.sector (Nagaoka.Site L) S))))) :=
+  _
+
+theorem Nagaoka.sharp_pauli (ε : Real) (hε : LT.lt (OfNat.ofNat 0) ε) :
+  Exists
+    (fun (δ : Real) =>
+    And (LT.lt (OfNat.ofNat 0) δ)
+      (Exists
+        (fun (L₀ : Nat) =>
+        forall (L : Nat) [inst._@.Solution.3651990437._hygCtx._hyg.47 : NeZero L],
+        LE.le L₀ L → (forall (m : Nat)
+          (a._@._internal._hyg.0 :
+            LE.le (Nat.cast m) (HMul.hMul δ (HPow.hPow (Nat.cast L) (OfNat.ofNat 2))))
+          (g : Nagaoka.Wave (Nagaoka.Site L)),
+        Nagaoka.Physical g → Nagaoka.Weight m g → LE.le
+          (HMul.hMul
+            (HMul.hMul (HSub.hSub (OfNat.ofNat 1) ε)
+              (HMul.hMul (OfNat.ofNat 4)
+                (HPow.hPow (Real.sin (HDiv.hDiv Real.pi (Nat.cast L))) (OfNat.ofNat 2))))
+            (Nagaoka.mass g)) (Nagaoka.kinetic g))))) :=
+  _
+
+theorem Nagaoka.all_ground_spins (L : Nat) :
+  forall [inst._@.Solution.1878214760._hygCtx._hyg.5 : NeZero L],
+  LE.le (OfNat.ofNat 4) L → LE.le (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 50)) L → And
+    (forall (S : Real),
+    Eq (Nagaoka.ES L S) (Nagaoka.E₀ L) → LE.le
+      (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 120)))
+        (HPow.hPow (Nat.cast L) (OfNat.ofNat 2))) (HSub.hSub (Nagaoka.sMax L) S))
+    (And
+      (forall (g : Nagaoka.Wave (Nagaoka.Site L)),
+      Nagaoka.Physical g → Ne g (OfNat.ofNat 0) → Eq (Nagaoka.H g)
+          (HSMul.hSMul (Nagaoka.E₀ L) g) →
+      And
+        (forall (m : Nat),
+        Nagaoka.Weight m g → LT.lt
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 120)))
+            (HPow.hPow (Nat.cast L) (OfNat.ofNat 2))) (Nat.cast m))
+        (forall (S : Real),
+        Nagaoka.Spin S g → LE.le
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 120)))
+            (HPow.hPow (Nat.cast L) (OfNat.ofNat 2))) (HSub.hSub (Nagaoka.sMax L) S)))
+      (forall (ρ : Nagaoka.OrderingOf (Nagaoka.Site L)) (F : Nagaoka.Wave (Nagaoka.Site L)),
+      Nagaoka.Electron F → Ne F (OfNat.ofNat 0) → Eq (Nagaoka.electronH ρ F)
+          (HSMul.hSMul (Nagaoka.E₀ L) F) →
+      (forall (S : Real),
+      Nagaoka.Spin S F → LE.le
+        (HMul.hMul (HDiv.hDiv (OfNat.ofNat 1) (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 120)))
+          (HPow.hPow (Nat.cast L) (OfNat.ofNat 2))) (HSub.hSub (Nagaoka.sMax L) S)))) :=
+  _
+
+theorem Nagaoka.macroscopic_spin_drop :
+  Exists
+    (fun (c : Real) =>
+    Exists
+      (fun (c₁ : Real) =>
+      Exists
+        (fun (c₂ : Real) =>
+        And (LT.lt (OfNat.ofNat 0) c)
+          (And (LT.lt (OfNat.ofNat 0) c₁)
+            (And (LT.lt (OfNat.ofNat 0) c₂)
+              (Exists
+                (fun (L₀ : Nat) =>
+                And (LE.le (OfNat.ofNat 4) L₀)
+                  (forall (L : Nat) [inst._@.Solution.142914081._hygCtx._hyg.79 : NeZero L],
+                  LE.le L₀ L → Even L → And
+                    (LE.le (HDiv.hDiv c₁ (HPow.hPow (Nat.cast L) (OfNat.ofNat 2)))
+                      (HSub.hSub (Nagaoka.EF L) (Nagaoka.E₀ L)))
+                    (And
+                      (LE.le (HSub.hSub (Nagaoka.EF L) (Nagaoka.E₀ L))
+                        (HDiv.hDiv c₂ (HPow.hPow (Nat.cast L) (OfNat.ofNat 2))))
+                      (And
+                        (Exists
+                          (fun (S : Real) =>
+                          And (LE.le (OfNat.ofNat 0) S)
+                            (And (Set.Nonempty (Nagaoka.sector (Nagaoka.Site L) S))
+                              (Eq (Nagaoka.ES L S) (Nagaoka.E₀ L)))))
+                        (forall (S : Real),
+                        Eq (Nagaoka.ES L S) (Nagaoka.E₀ L) → LE.le
+                          (HMul.hMul c (HPow.hPow (Nat.cast L) (OfNat.ofNat 2)))
+                          (HSub.hSub (Nagaoka.sMax L) S)))))))))))) :=
+  _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 31066 declarations with no errors

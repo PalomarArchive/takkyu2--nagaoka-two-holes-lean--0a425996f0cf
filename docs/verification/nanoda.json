@@ -1,0 +1,31 @@
+{
+  "use_stdin": false,
+  "export_file_path": ".lake/inspection/Solution.ndjson",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "num_threads": 2,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_declars": [
+    "Nagaoka.zero_mode",
+    "Nagaoka.microscopic_model",
+    "Nagaoka.finite_spectrum",
+    "Nagaoka.highest_weight",
+    "Nagaoka.spiral_correction",
+    "Nagaoka.energy_window",
+    "Nagaoka.electron_spectrum",
+    "Nagaoka.sharp_pauli",
+    "Nagaoka.all_ground_spins",
+    "Nagaoka.macroscopic_spin_drop"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "width": 100
+  }
+}

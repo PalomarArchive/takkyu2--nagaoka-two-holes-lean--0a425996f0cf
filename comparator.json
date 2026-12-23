@@ -1,0 +1,21 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Nagaoka.zero_mode",
+    "Nagaoka.microscopic_model",
+    "Nagaoka.finite_spectrum",
+    "Nagaoka.highest_weight",
+    "Nagaoka.spiral_correction",
+    "Nagaoka.energy_window",
+    "Nagaoka.electron_spectrum",
+    "Nagaoka.sharp_pauli",
+    "Nagaoka.all_ground_spins",
+    "Nagaoka.macroscopic_spin_drop"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

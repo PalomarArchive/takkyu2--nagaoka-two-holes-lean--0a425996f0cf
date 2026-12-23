@@ -1,0 +1,17 @@
+Checked module inventory for all 51 solution modules.
+Solution checked all 1035 kernel declarations, including 864 theorems and 159 definitions.
+Challenge model checked all 46 kernel declarations, including 1 theorems and 45 definitions.
+10 independent statement placeholders, outside the solution.
+44 model declarations match, including their definition bodies.
+Nagaoka.zero_mode reaches 12544 declarations (18 local), logical basis #[propext, Classical.choice, Quot.sound].
+Nagaoka.microscopic_model reaches 15642 declarations (96 local), logical basis #[propext, Classical.choice, Quot.sound].
+Nagaoka.finite_spectrum reaches 17372 declarations (202 local), logical basis #[propext, Classical.choice, Quot.sound].
+Nagaoka.highest_weight reaches 15951 declarations (101 local), logical basis #[propext, Classical.choice, Quot.sound].
+Nagaoka.spiral_correction reaches 29550 declarations (376 local), logical basis #[propext, Classical.choice, Quot.sound].
+Nagaoka.energy_window reaches 29558 declarations (384 local), logical basis #[propext, Classical.choice, Quot.sound].
+Nagaoka.electron_spectrum reaches 17095 declarations (180 local), logical basis #[propext, Classical.choice, Quot.sound].
+Nagaoka.sharp_pauli reaches 29573 declarations (481 local), logical basis #[propext, Classical.choice, Quot.sound].
+Nagaoka.all_ground_spins reaches 30397 declarations (834 local), logical basis #[propext, Classical.choice, Quot.sound].
+Nagaoka.macroscopic_spin_drop reaches 30409 declarations (846 local), logical basis #[propext, Classical.choice, Quot.sound].
+Verified types and dependencies for all 10 comparison targets.
+Local interface check only. No export or kernel replay.
